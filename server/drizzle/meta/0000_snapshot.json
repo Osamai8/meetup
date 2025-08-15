@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "e6c7eb2a-8a90-472e-a49e-842dac7bf798",
+  "id": "b1dffb29-ec6a-40a1-82e8-4a02a87b5b1f",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "user_follows": {
