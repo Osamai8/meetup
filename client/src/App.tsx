@@ -7,6 +7,7 @@ import { trpc } from "./trpc";
 import { httpBatchLink } from "@trpc/react-query";
 import { env } from "./lib/utils/env"
 import { ExperienceList } from "@/features/experiences/components/ExperienceList";
+import InfiniteScroll from "./features/shared/components/InfiniteScroll";
 
 export function App() {
   const [queryClient] = useState(() => new QueryClient());
@@ -62,10 +63,15 @@ export function App() {
 }
 
 const Experience = () => {
-  const experiences = trpc.experiences.feed.useQuery({});
-  return <ExperienceList
-    experiences={experiences.data?.experiences || []}
-    isLoading={experiences.isLoading}
-  />
-
+  const experienceQuery = trpc.experiences.feed.useInfiniteQuery({}, {
+    getNextPageParam: (lastPage) => lastPage.nextCursor
+  });
+  return (
+    <InfiniteScroll onLoadMore={experienceQuery.fetchNextPage}    >
+      <ExperienceList
+        experiences={experienceQuery.data?.pages.flatMap((page) => page.experiences) || []}
+        isLoading={experienceQuery.isLoading || experienceQuery.isFetchingNextPage}
+      />
+    </InfiniteScroll>
+  )
 }
